@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- section main content -->
+<section class="main-content mt-3">
+    <div class="container-xl">
+
+        <nav aria-label="breadcrumb">
+
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="{% url 'home' %}">Home</a>
+                </li>
+
+                <li class="breadcrumb-item active" aria-current="page">
+                    {{ post.title }}
+                </li>
+            </ol>
+
+        </nav>
+
+
+        <div class="row gy-4">
+
+            <div class="col-lg-8">
+
+                <!-- post single -->
+                <div class="post post-single">
+
+                    <!-- post header -->
+                    <div class="post-header">
+
+                        <h1 class="title mt-0 mb-3">
+                            {{ post.title }}
+                        </h1>
+
+                        <ul class="meta list-inline mb-0">
+                            <li class="list-inline-item">
+                                {% if post.author %}
+                                    <a href="#">{{ post.author.username }}</a>
+                                {% else %}
+                                    <a href="#">{{ post.author_name }}</a>
+                                {% endif %}
+                            </li>
+
+                            <li class="list-inline-item">
+                                {{ post.date|date:"j M Y" }}
+                            </li>
+                        </ul>
+
+                        {% if user.is_authenticated and (post.author == user or user.is_staff) %}
+                        <div style="margin-top:10px;">
+                            <a href="{% url 'blog_update' post.blog_slug %}" class="btn">Edit</a>
+                            <a href="{% url 'blog_delete' post.blog_slug %}" class="btn" style="background:#e53e3e">Delete</a>
+                        </div>
+                        {% endif %}
+
+                    </div>
+
+                    <!-- featured image -->
+                    <div class="featured-image">
+                        <img src="{{ post.image.url }}" alt="{{ post.title }}" />
+                    </div>
+
+                    <!-- post content -->
+                    <div class="post-content clearfix">
+                        {{ post.content|safe }}
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- sidebar -->
+            <div class="col-lg-4">
+
+                <div class="sidebar">
+
+                    <!-- widget about -->
+                    <div class="widget rounded">
+                        <div class="widget-about text-center">
+
+                            <img src="{% static 'images/logo.svg' %}" alt="logo" class="mb-4" />
+
+                            <p class="mb-4">
+                                Hello, We’re content writers who write about fashion and lifestyle.
+                            </p>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock content %}
+                        <div class="widget-header text-center">
+
+                            <h3 class="widget-title">Popular Posts</h3>
+
+                        </div>
+

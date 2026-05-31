@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block body %}
+
+<!-- section main content -->
+<section class="main-content">
+
+    <div class="container-xl">
+
+        <div class="row gy-4">
+
+            <!-- left part -->
+            <div class="col-lg-8">
+
+                <!-- hero section (dynamic: uses main_post fallback to first post) -->
+                <div class="post featured-post-lg">
+                    {% if main_post %}
+                        {% with post=main_post.0 %}
+                            <div class="row align-items-center">
+                                <div class="col-md-7">
+                                    <div class="details clearfix">
+                                        <a class="category-badge" href="{% url 'category' post.category.slug %}">{{ post.category.name }}</a>
+                                        <h2 class="post-title">
+                                            <a href="{% url 'blog_detail' post.blog_slug %}">{{ post.title }}</a>
+                                        </h2>
+                                        <ul class="meta list-inline mb-0">
+                                            <li class="list-inline-item">By <a href="#">{{ post.author }}</a></li>
+                                            <li class="list-inline-item">· {{ post.date|date:"j M Y" }}</li>
+                                        </ul>
+                                        <p class="excerpt mt-3">{{ post.content|truncatewords:30 }}</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-5">
+                                    <a href="{% url 'blog_detail' post.blog_slug %}">
+                                        <div class="thumb rounded">
+                                            <div class="inner">
+                                                <img src="{{ post.image.url }}" alt="featured">
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        {% endwith %}
+                    {% elif posts %}
+                        {% with post=posts.0 %}
+                            <div class="row align-items-center">
+                                <div class="col-md-7">
+                                    <div class="details clearfix">
+                                        <a class="category-badge" href="{% url 'category' post.category.slug %}">{{ post.category.name }}</a>
+                                        <h2 class="post-title">
+                                            <a href="{% url 'blog_detail' post.blog_slug %}">{{ post.title }}</a>
+                                        </h2>
+                                        <ul class="meta list-inline mb-0">
+                                            <li class="list-inline-item">By <a href="#">{{ post.author }}</a></li>
+                                            <li class="list-inline-item">· {{ post.date|date:"j M Y" }}</li>
+                                        </ul>
+                                        <p class="excerpt mt-3">{{ post.content|truncatewords:30 }}</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-5">
+                                    <a href="{% url 'blog_detail' post.blog_slug %}">
+                                        <div class="thumb rounded">
+                                            <div class="inner">
+                                                <img src="{{ post.image.url }}" alt="featured">
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        {% endwith %}
+                    {% else %}
+                        <div class="row"><div class="col-12"><p>No featured posts available.</p></div></div>
+                    {% endif %}
+                </div>
+
+                <!-- post grid -->
+                <div class="row gy-4 mt-5">
+
+                    {% for post in posts|slice:":4" %}
+
+                    <div class="col-md-6">
+                        <div class="post post-grid rounded bordered">
+                            <div class="thumb top-rounded">
+                                <a href="{% url 'category' post.category.slug %}" class="category-badge position-absolute">{{ post.category.name }}</a>
+                                <a href="{% url 'blog_detail' post.blog_slug %}">
+                                    <div class="inner">
+                                        <img src="{{ post.image.url }}" alt="{{ post.title }}" />
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="details">
+                                <ul class="meta list-inline mb-0">
+                                    <li class="list-inline-item"><a href="#">{{ post.author }}</a></li>
+                                    <li class="list-inline-item">{{ post.date|date:"j M Y" }}</li>
+                                </ul>
+                                <h5 class="post-title mb-3 mt-3"><a href="{% url 'blog_detail' post.blog_slug %}">{{ post.title }}</a></h5>
+                                <p class="excerpt mb-0">{{ post.content|truncatewords:20 }}</p>
+                                <div class="mt-3"><a href="{% url 'blog_detail' post.blog_slug %}" class="btn">Read More</a></div>
+                                {% if user.is_authenticated and (post.author == user or user.is_staff) %}
+                                <div style="margin-top:8px;">
+                                    <a href="{% url 'blog_update' post.blog_slug %}" class="btn" style="padding:6px 12px;font-size:13px;">Edit</a>
+                                    <a href="{% url 'blog_delete' post.blog_slug %}" class="btn" style="background:#e53e3e;padding:6px 12px;font-size:13px;">Delete</a>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    {% empty %}
+
+                    <div class="col-12">
+                        <p>No posts available.</p>
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+            <div class="col-lg-4">
+
+                <div class="sidebar">
+
+                    <!-- about widget -->
+                    <div class="widget rounded">
+
+                        <div class="widget-about text-center">
+
+                            <img src="{% static 'images/logo.svg' %}"
+                                 alt="logo"
+                                 class="mb-4" />
+
+                            <p class="mb-4">
+
+                                Hello, We’re content writer who is fascinated by fashion and lifestyle.
+
+                            </p>
+
+                            <ul class="social-icons list-unstyled list-inline mb-0">
+
+                                <li class="list-inline-item"><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                                <li class="list-inline-item"><a href="#"><i class="fab fa-twitter"></i></a></li>
+                                <li class="list-inline-item"><a href="#"><i class="fab fa-instagram"></i></a></li>
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock body %}
+
+
+{% block footer %}
+
+<!-- footer -->
+<footer>
+
+    <div class="container-xl">
+
+        <div class="footer-inner">
+
+            <div class="row d-flex align-items-center gy-4">
+
+                <!-- copyright -->
+                <div class="col-md-4">
+
+                    <span class="copyright">
+                        © 2026 SakshiBlog
+                    </span>
+
+                </div>
+
+                <!-- social icons -->
+                <div class="col-md-4 text-center">
+
+                    <ul class="social-icons list-unstyled list-inline mb-0">
+
+                        <li class="list-inline-item"><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                        <li class="list-inline-item"><a href="#"><i class="fab fa-twitter"></i></a></li>
+                        <li class="list-inline-item"><a href="#"><i class="fab fa-instagram"></i></a></li>
+
+                    </ul>
+
+                </div>
+
+                <!-- go to top button -->
+                <div class="col-md-4">
+
+                    <button id="return-to-top">
+                        <i class="icon-arrow-up"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+{% endblock footer %}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="44" viewBox="0 0 220 44" aria-labelledby="title">
+  <title id="title">SakshiBlog</title>
+  <defs>
+    <linearGradient id="grad" x1="0" x2="1">
+      <stop offset="0" stop-color="#ff6a91" />
+      <stop offset="1" stop-color="#ff9db6" />
+    </linearGradient>
+  </defs>
+
+  <!-- rectangular mark (no circle) -->
+  <rect x="0" y="4" width="44" height="36" rx="8" fill="url(#grad)" />
+
+  <!-- stylized 'S' monogram inside rectangle -->
+  <path d="M12 12 C18 6, 32 6, 28 18 C24 30, 10 30, 16 20" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- wordmark -->
+  <g font-family="Poppins, Arial, sans-serif" font-weight="700">
+    <text x="56" y="28" font-size="18" fill="#0f1724">Sakshi</text>
+    <text x="124" y="28" font-size="18" fill="url(#grad)">Blog</text>
+  </g>
+</svg>

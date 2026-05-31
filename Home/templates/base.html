@@ -1,0 +1,191 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django Blog</title>
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<style>
+    :root{
+        --primary:#ff4f81;
+        --accent:#ff7aa3;
+        --muted:#6b6b6b;
+        --bg:#f7f7f8;
+        --card:#ffffff;
+        --max-width:1100px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif}
+
+    body{background:var(--bg);color:#222;line-height:1.6}
+
+    /* NAVBAR - centered logo with polished nav */
+    nav{width:100%;background:var(--card);padding:18px 6%;box-shadow:0 6px 18px rgba(16,24,40,0.06);position:sticky;top:0;z-index:200;border-bottom:1px solid rgba(0,0,0,0.04)}
+
+    .nav-inner{max-width:var(--max-width);margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:12px}
+
+    .logo{display:flex;align-items:center;gap:12px}
+
+    .site-logo{height:44px}
+
+    .logo-text{font-size:28px;font-weight:800;color:var(--primary);letter-spacing:0.4px}
+
+    #main-nav{display:flex;gap:18px;list-style:none}
+
+    #main-nav li a{display:inline-block;padding:10px 14px;border-radius:8px;color:#333;text-decoration:none;font-weight:600;transition:all .18s ease}
+
+    #main-nav li a:hover{color:var(--primary);transform:translateY(-2px)}
+
+    #main-nav li a.active{background:var(--primary);color:#fff;box-shadow:0 6px 18px rgba(255,79,129,0.15)}
+
+    .icons{display:flex;gap:14px}
+
+    .icons i{color:var(--primary);font-size:18px;cursor:pointer}
+
+    /* HERO / featured updates */
+    .featured-post-lg{max-width:var(--max-width);margin:28px auto;background:transparent}
+
+    .featured-post-lg .thumb{border-radius:18px;overflow:hidden}
+
+    .featured-post-lg .details{padding:18px 6px;margin-top:8px}
+
+    .category-badge{background:var(--primary);color:#fff;padding:8px 14px;border-radius:30px;font-size:13px}
+
+    .post-title a{color:#111;font-size:34px;font-weight:800;text-decoration:none}
+
+    .meta{color:var(--muted);font-size:14px;margin-top:8px}
+
+    /* SIDEBAR improvements */
+    .sidebar{background:var(--card);padding:28px;border-radius:14px;box-shadow:0 6px 18px rgba(16,24,40,0.05)}
+
+    .sidebar h2{color:var(--primary)}
+
+    /* CARDS */
+    .post.post-grid .details{padding:16px}
+
+    .btn{display:inline-block;padding:10px 20px;background:var(--primary);color:#fff;border-radius:999px;text-decoration:none}
+
+    /* FOOTER */
+    footer{background:#0f1724;color:#cbd5e1;text-align:center;padding:36px;margin-top:60px}
+
+    @media(min-width:801px){
+        #main-nav{margin-top:6px}
+    }
+
+    @media(max-width:800px){
+        .nav-inner{padding:8px}
+        #main-nav{flex-wrap:wrap;justify-content:center}
+        .logo-text{font-size:22px}
+        .post-title a{font-size:24px}
+    }
+</style>
+
+<body>
+
+   <!-- NAVBAR -->
+
+<nav>
+
+    <div class="nav-inner">
+
+        <div class="logo">
+
+            <a href="{% url 'home' %}">
+
+                <img src="{% static 'images/logo.svg' %}"
+                     alt="logo"
+                     class="site-logo">
+
+            </a>
+
+            <div class="logo-text">
+                SakshiBlog
+            </div>
+
+        </div>
+
+        <ul id="main-nav">
+
+            <li>
+                <a href="{% url 'home' %}" class="active">
+                    Home
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'category' 'lifestyle' %}">
+                    Lifestyle
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'category' 'travel' %}">
+                    Travel
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'category' 'technology' %}">
+                    Technology
+                </a>
+            </li>
+
+            <li>
+                <a href="{% url 'contact' %}">
+                    Contact
+                </a>
+            </li>
+
+        </ul>
+
+        <div class="icons">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <i class="fa-solid fa-bars"></i>
+
+        </div>
+
+        <div class="user-actions">
+            {% if user.is_authenticated %}
+                <a href="{% url 'blog_create' %}" class="btn">New Post</a>
+                <a href="{% url 'admin:logout' %}" class="btn">Logout</a>
+                <span style="margin-left:8px;font-weight:600">{{ user.username }}</span>
+            {% else %}
+                <a href="{% url 'admin:login' %}" class="btn">Login</a>
+            {% endif %}
+        </div>
+
+    </div>
+
+</nav>
+{% if messages %}
+    <div style="max-width:var(--max-width);margin:16px auto;">
+        {% for message in messages %}
+            <div style="padding:12px;border-radius:8px;margin-bottom:8px;background:#eef2ff;color:#111">{{ message }}</div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+{% block body %}{% endblock body %}
+{% block content %}{% endblock content %}
+
+<!-- FOOTER -->
+
+<footer>
+    © 2026 Sakshi's Blog | Made with Django ❤️
+</footer>
+
+</body>
+</html>
